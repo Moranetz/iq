@@ -193,10 +193,10 @@ let allRounds: [Round] = [
     // PERSUADE
     Round(type: .persuade, setup: "You want to convince your school to allow phones at lunch", blocks: [
         PersuadeBlock(text: "Students could use educational apps during breaks", tag: "solution", order: 3),
-        PersuadeBlock(text: "72% of teens say phone bans increase stress", tag: "evidence", order: 4),
+        PersuadeBlock(text: "We surveyed our grade, and here is what people said about the ban", tag: "evidence", order: 4),
         PersuadeBlock(text: "Most schools ban phones \u{2014} but are students actually happier?", tag: "hook", order: 0),
         PersuadeBlock(text: "Allow supervised phone use during lunch only", tag: "action", order: 5),
-        PersuadeBlock(text: "Without any break, focus drops 40% after lunch", tag: "stakes", order: 2),
+        PersuadeBlock(text: "Without any break, it's harder to focus after lunch", tag: "stakes", order: 2),
         PersuadeBlock(text: "Students need mental resets between intense classes", tag: "problem", order: 1),
     ], concept: "Persuasive Structure", explain: "Hook \u{2192} Problem \u{2192} Stakes \u{2192} Solution \u{2192} Evidence \u{2192} Action. Most people start with the solution. Pros start with the pain."),
     Round(type: .persuade, setup: "Convince your parents to raise your allowance", blocks: [

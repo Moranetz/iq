@@ -110,7 +110,7 @@ struct ScaleView: View {
 
     private var leftW: Int { round.cards.enumerated().reduce(0) { s, pair in placed[pair.offset] == "left" ? s + pair.element.weight : s } }
     private var rightW: Int { round.cards.enumerated().reduce(0) { s, pair in placed[pair.offset] == "right" ? s + pair.element.weight : s } }
-    private var tilt: Double { max(-25, min(25, Double(leftW - rightW) * 4)) }
+    private var tilt: Double { max(-25, min(25, Double(rightW - leftW) * 4)) }
 
     var body: some View {
         VStack(spacing: 10) {

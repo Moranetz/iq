@@ -124,7 +124,6 @@ Zero dependencies beyond React. 900 lines. One file.
 - [ ] Spaced repetition — concepts you missed resurface more
 - [ ] Social sharing — challenge a friend
 - [ ] Drag-and-drop — true drag for chain building and evidence sorting
-- [ ] Native iOS — SwiftUI port with Core Haptics
 
 ---
 

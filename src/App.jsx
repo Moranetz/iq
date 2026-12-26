@@ -242,10 +242,10 @@ const ROUNDS = [
     setup: "🏫 You want to convince your school to allow phones at lunch",
     blocks: [
       { text: "Students could use educational apps during breaks", tag: "solution", order: 3 },
-      { text: "72% of teens say phone bans increase stress", tag: "evidence", order: 4 },
+      { text: "We surveyed our grade, and here is what people said about the ban", tag: "evidence", order: 4 },
       { text: "Most schools ban phones — but are students actually happier?", tag: "hook", order: 0 },
       { text: "Allow supervised phone use during lunch only", tag: "action", order: 5 },
-      { text: "Without any break, focus drops 40% after lunch", tag: "stakes", order: 2 },
+      { text: "Without any break, it's harder to focus after lunch", tag: "stakes", order: 2 },
       { text: "Students need mental resets between intense classes", tag: "problem", order: 1 },
     ],
     w: "Persuasive Structure",
@@ -388,7 +388,7 @@ function QScale({ r, onResult }) {
 
   const leftW = r.cards.reduce((s, c, i) => placed[i] === "left" ? s + c.weight : s, 0);
   const rightW = r.cards.reduce((s, c, i) => placed[i] === "right" ? s + c.weight : s, 0);
-  const tilt = Math.max(-25, Math.min(25, (leftW - rightW) * 4));
+  const tilt = Math.max(-25, Math.min(25, (rightW - leftW) * 4));
 
   return <div style={{ animation: "fadeUp .3s" }}>
     <div style={{ fontSize: 13, color: P.dim, fontWeight: 700, marginBottom: 10, textAlign: "center" }}>{r.setup}</div>
