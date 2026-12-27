@@ -19,7 +19,7 @@ struct GButton: View {
         }) {
             Text(text)
                 .font(.system(size: big ? 17 : 14, weight: .black))
-                .foregroundColor(outline ? color : .white)
+                .foregroundColor(outline ? color : P.bg)
                 .textCase(.uppercase)
                 .tracking(0.5)
                 .padding(.horizontal, big ? 36 : 24)

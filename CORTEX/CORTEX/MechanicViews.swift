@@ -255,7 +255,7 @@ struct ChainView: View {
                     HStack(spacing: 8) {
                         Text("\(pos + 1)")
                             .font(.system(size: 11, weight: .black))
-                            .foregroundColor(.white)
+                            .foregroundColor(P.bg)
                             .frame(width: 24, height: 24)
                             .background(RoundedRectangle(cornerRadius: 8).fill(done ? (isRight ? P.teal : P.red) : P.main))
 
@@ -529,7 +529,7 @@ struct PersuadeView: View {
                     HStack(spacing: 6) {
                         Text("\(pos + 1)")
                             .font(.system(size: 11, weight: .black))
-                            .foregroundColor(.white)
+                            .foregroundColor(P.bg)
                             .frame(width: 20, height: 20)
                             .background(RoundedRectangle(cornerRadius: 6).fill(done ? (isRight ? P.teal : P.red) : P.main))
 
@@ -731,16 +731,16 @@ struct ClassicView: View {
                         HStack(alignment: .top, spacing: 6) {
                             Image(systemName: answerShapes[spot])
                                 .font(.system(size: 10))
-                                .foregroundColor(.white.opacity(0.8))
+                                .foregroundColor((done && !isCorrect ? P.txt : P.bg).opacity(0.8))
                             Text(opt)
                                 .font(.system(size: 12, weight: .bold))
-                                .foregroundColor(.white)
+                                .foregroundColor(done && !isCorrect ? P.txt : P.bg)
                                 .multilineTextAlignment(.leading)
                                 .lineSpacing(2)
                             if done && isCorrect {
                                 Image(systemName: "checkmark")
                                     .font(.system(size: 10, weight: .bold))
-                                    .foregroundColor(.white)
+                                    .foregroundColor(done && !isCorrect ? P.txt : P.bg)
                             }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -748,10 +748,10 @@ struct ClassicView: View {
                         .padding(.vertical, 10)
                         .background(
                             RoundedRectangle(cornerRadius: 14)
-                                .fill(done ? (isCorrect ? P.teal : (isSel ? P.red.opacity(0.6) : answerColors[spot].opacity(0.12))) : answerColors[spot])
+                                .fill(done ? (isCorrect ? P.teal : (isSel ? P.red.opacity(0.6) : P.sf)) : answerColors[spot])
                                 .shadow(color: (done && !isCorrect ? Color.clear : answerColors[spot].opacity(0.5)), radius: 0, x: 0, y: done ? 0 : 5)
                         )
-                        .opacity(done && !isCorrect && !isSel ? 0.12 : 1)
+                        .opacity(done && !isCorrect && !isSel ? 0.6 : 1)
                     }
                     .buttonStyle(.plain)
                     .disabled(done)

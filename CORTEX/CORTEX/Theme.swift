@@ -19,14 +19,14 @@ enum P {
     static let mainS = Color(hex: "9d4edd")
     static let teal = Color(hex: "00f5d4")
     static let tealS = Color(hex: "00c4a8")
-    static let mag = Color(hex: "f72585")
+    static let mag = Color(hex: "ff4d9e")
     static let magS = Color(hex: "c51e6a")
     static let lime = Color(hex: "b5e48c")
     static let gold = Color(hex: "ffd60a")
 
     static let txt = Color(hex: "f0e6ff")
     static let dim = Color(hex: "a89cc8")
-    static let mut = Color(hex: "6b5b95")
+    static let mut = Color(hex: "9384bd")
 }
 
 extension Color {
