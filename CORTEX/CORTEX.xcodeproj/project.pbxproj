@@ -7,24 +7,26 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		AA000001 /* CORTEXApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000001; };
-		AA000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000002; };
-		AA000003 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000003; };
-		AA000004 /* SoundManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000004; };
-		AA000005 /* HapticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000005; };
-		AA000006 /* RoundData.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000006; };
-		AA000007 /* BrainRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000007; };
-		AA000008 /* ConfettiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000008; };
-		AA000009 /* GameState.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000009; };
-		AA000010 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000010; };
-		AA000011 /* MechanicViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000011; };
-		AA000012 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AB000012; };
-		AA000013 /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000013; };
-		AA000014 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000014; };
-		AA000015 /* ReviewManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000015; };
+		8471AC31C140F7078F92E893 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A871E71BA3F04BE49EB0A36B /* PrivacyInfo.xcprivacy */; };
+		AA000001 /* CORTEXApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000001 /* CORTEXApp.swift */; };
+		AA000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000002 /* ContentView.swift */; };
+		AA000003 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000003 /* Theme.swift */; };
+		AA000004 /* SoundManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000004 /* SoundManager.swift */; };
+		AA000005 /* HapticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000005 /* HapticsManager.swift */; };
+		AA000006 /* RoundData.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000006 /* RoundData.swift */; };
+		AA000007 /* BrainRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000007 /* BrainRenderer.swift */; };
+		AA000008 /* ConfettiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000008 /* ConfettiView.swift */; };
+		AA000009 /* GameState.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000009 /* GameState.swift */; };
+		AA000010 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000010 /* Components.swift */; };
+		AA000011 /* MechanicViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000011 /* MechanicViews.swift */; };
+		AA000012 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AB000012 /* Assets.xcassets */; };
+		AA000013 /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000013 /* Persistence.swift */; };
+		AA000014 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000014 /* OnboardingView.swift */; };
+		AA000015 /* ReviewManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000015 /* ReviewManager.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		A871E71BA3F04BE49EB0A36B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = CORTEX/PrivacyInfo.xcprivacy; sourceTree = SOURCE_ROOT; };
 		AB000001 /* CORTEXApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CORTEXApp.swift; sourceTree = "<group>"; };
 		AB000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		AB000003 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
@@ -59,6 +61,7 @@
 			children = (
 				AE000002 /* CORTEX */,
 				AE000003 /* Products */,
+				A871E71BA3F04BE49EB0A36B /* PrivacyInfo.xcprivacy */,
 			);
 			sourceTree = "<group>";
 		};
@@ -151,6 +154,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				AA000012 /* Assets.xcassets in Resources */,
+				8471AC31C140F7078F92E893 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -384,7 +388,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
 	};
 	rootObject = B2000001 /* Project object */;
 }
