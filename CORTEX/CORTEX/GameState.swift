@@ -239,12 +239,9 @@ final class GameState {
         showInsight = false
     }
 
+    /// A new game starts from zero. Carrying the points over would add them to the lifetime total twice.
     func playAgain() {
-        isDone = false
-        hearts = isDailyChallenge ? 3 : 5
-        roundIndex += 1
-        feedback = nil
-        showInsight = false
+        if isDailyChallenge { startDailyChallenge() } else { startGame(filter: filterType) }
     }
 
     func goHome() {
