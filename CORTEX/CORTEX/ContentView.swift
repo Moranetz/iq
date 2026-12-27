@@ -449,7 +449,7 @@ struct ResultsView: View {
 
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 12) {
-                    BrainView(lvl: game.level, streak: game.bestStreak, mood: 1, size: 100, message: game.hearts > 0 ? "crushed it!" : "next time!")
+                    BrainView(lvl: game.level, streak: game.bestStreak, mood: 1, size: 100, message: game.hearts <= 0 ? "next time!" : game.accuracy >= 80 ? "crushed it!" : game.accuracy >= 50 ? "nice work!" : "worth another go")
                         .frame(width: 100, height: 100)
                         .padding(.top, 40)
 

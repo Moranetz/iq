@@ -370,7 +370,7 @@ struct SliderView: View {
             .disabled(done)
             .onChange(of: value) { _, _ in SoundManager.shared.slide() }
 
-            Text("\(Int(value))%")
+            Text(round.shown == nil ? "\(Int(value))%" : "\(Int(value))")
                 .font(.system(size: 36, weight: .black))
                 .foregroundColor(done ? (correct == true ? P.teal : P.red) : P.main)
                 .animation(.easeInOut(duration: 0.3), value: done)
@@ -380,7 +380,7 @@ struct SliderView: View {
                     Text("Reality:")
                         .font(.system(size: 12, weight: .bold))
                         .foregroundColor(P.dim)
-                    Text("~\(round.answer)%")
+                    Text(round.shown ?? "~\(round.answer)%")
                         .font(.system(size: 18, weight: .black))
                         .foregroundColor(P.gold)
                 }
@@ -676,6 +676,9 @@ struct ClassicView: View {
     private let answerColors: [Color] = [P.red, P.blue, P.green, P.yellow]
     private let answerShapes = ["circle.fill", "diamond.fill", "triangle.fill", "star.fill"]
 
+    /// The right answer is written first in the data, so the four are shown in a new order each time.
+    @State private var order = Array(0..<4).shuffled()
+
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 10) {
@@ -709,7 +712,8 @@ struct ClassicView: View {
                 .foregroundColor(P.teal)
 
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
-                ForEach(Array(round.options.enumerated()), id: \.offset) { i, opt in
+                ForEach(Array(order.enumerated()), id: \.element) { spot, i in
+                    let opt = round.options[i]
                     let isSel = selected == i
                     let isCorrect = i == round.correctAnswer
 
@@ -722,7 +726,7 @@ struct ClassicView: View {
                         onResult(i == round.correctAnswer)
                     }) {
                         HStack(alignment: .top, spacing: 6) {
-                            Image(systemName: answerShapes[i])
+                            Image(systemName: answerShapes[spot])
                                 .font(.system(size: 10))
                                 .foregroundColor(.white.opacity(0.8))
                             Text(opt)
@@ -741,8 +745,8 @@ struct ClassicView: View {
                         .padding(.vertical, 10)
                         .background(
                             RoundedRectangle(cornerRadius: 14)
-                                .fill(done ? (isCorrect ? P.teal : (isSel ? P.red.opacity(0.6) : answerColors[i].opacity(0.12))) : answerColors[i])
-                                .shadow(color: (done && !isCorrect ? Color.clear : answerColors[i].opacity(0.5)), radius: 0, x: 0, y: done ? 0 : 5)
+                                .fill(done ? (isCorrect ? P.teal : (isSel ? P.red.opacity(0.6) : answerColors[spot].opacity(0.12))) : answerColors[spot])
+                                .shadow(color: (done && !isCorrect ? Color.clear : answerColors[spot].opacity(0.5)), radius: 0, x: 0, y: done ? 0 : 5)
                         )
                         .opacity(done && !isCorrect && !isSel ? 0.12 : 1)
                     }

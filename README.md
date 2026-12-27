@@ -6,7 +6,7 @@ In this game Priya tests positive for a disease that one person in 10,000 has. Y
 
 It's a reasoning game for teenagers, on the web and iPhone. Being told a rule and using it are different skills, so each kind of question makes you do something. You tap the words that break an argument, weigh evidence on a scale, or work out what happens after a town starts paying for dead cobras.
 
-The game slipped on its own subject. Its scale used to tip the wrong way, and two of its facts had no source I could find. Both are fixed. It has 23 questions, so you can finish it in one sitting, and nobody has measured whether that sitting does any good.
+The game slipped on its own subject. Its scale used to tip the wrong way, two of its facts had no source I could find, and the right multiple-choice answer was always the first one. Those are fixed. It has 23 questions, so you can finish it in one sitting, and nobody has measured whether that sitting does any good.
 
 <p align="center"><img src="screenshot.png" width="600" alt="CORTEX running in a browser" /></p>
 

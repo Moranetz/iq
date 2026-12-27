@@ -141,7 +141,7 @@ const ROUNDS = [
       { text: "Company profits from sales", side: "right", weight: 2 },
     ],
     w: "Evidence Hierarchy",
-    explain: "Sales = marketing success. Reviews = placebo. Only trials prove anything.",
+    explain: "Sales show good marketing. Good reviews can come from a placebo effect. A fair trial is how you would find out.",
   },
 
   // ─── 🔗 CHAIN — Build consequence timeline ───
@@ -149,14 +149,14 @@ const ROUNDS = [
     setup: "🚌 A city makes all transit FREE to reduce traffic",
     prompt: "Build what happens next →",
     steps: [
-      { text: "Walkers & bikers switch to buses", order: 0 },
+      { text: "Walkers and cyclists switch to buses", order: 0 },
       { text: "Buses get overcrowded", order: 1 },
-      { text: "Service quality drops", order: 2 },
-      { text: "Drivers still don't switch", order: 3 },
+      { text: "Riders get fed up with slow, packed buses", order: 2 },
+      { text: "Some of them start driving instead", order: 3 },
     ],
     shuffled: [2, 0, 3, 1], // display order (shuffled)
     w: "Second-Order Effects",
-    explain: "Free doesn't just attract drivers. EVERYONE switches. Overcrowding kills quality.",
+    explain: "Free fares can draw walkers as well as drivers, and the crowding can undo the gain.",
   },
   { type: "chain",
     setup: "🐍 A town pays bounty for each dead cobra",
@@ -175,14 +175,14 @@ const ROUNDS = [
     setup: "📊 School publishes student test rankings publicly",
     prompt: "Chain of consequences →",
     steps: [
-      { text: "Students focus on test scores only", order: 0 },
-      { text: "Cheating increases", order: 1 },
-      { text: "Curiosity and creativity drop", order: 2 },
-      { text: "Bottom-ranked students give up entirely", order: 3 },
+      { text: "Everyone studies only what is on the test", order: 0 },
+      { text: "Scores rise together, so the ranks barely move", order: 1 },
+      { text: "Some students cheat to get ahead", order: 2 },
+      { text: "The ranking now rewards the cheats", order: 3 },
     ],
     shuffled: [3, 1, 0, 2],
     w: "Perverse Incentives",
-    explain: "When rank = status, students game the metric. Real learning disappears.",
+    explain: "A ranking only has so many top places. When studying stops moving you up, cheating looks tempting.",
   },
 
   // ─── 🎚️ SLIDER — Set probability, see reality ───
@@ -206,12 +206,13 @@ const ROUNDS = [
   },
   { type: "slider",
     setup: "✈️ You see a plane crash on the news",
-    detail: "Car deaths: 1 in 100. Plane deaths: 1 in 11,000.",
-    question: "How dangerous is flying vs driving? (100 = equally dangerous)",
-    answer: 1,
+    detail: "Count deaths for every mile travelled in the US.",
+    question: "If a mile by car is 100, how dangerous is a mile by airline?",
+    answer: 0, // about 0.1. National Safety Council, Deaths by Transportation Mode
+    shown: "under 1",
     tolerance: 10,
     w: "Availability Heuristic",
-    explain: "Dramatic events FEEL likely. Flying is 100x safer than driving.",
+    explain: "Over ten years, car deaths per mile ran about 1,200 times higher than airline deaths. Crashes make the news because they are rare.",
   },
 
   // ─── ✏️ REWRITE — Fix the broken argument ───
@@ -509,12 +510,12 @@ function QSlider({ r, onResult }) {
         style={{ width: "100%", height: 8, borderRadius: 4, appearance: "none", background: `linear-gradient(90deg, ${P.teal} ${val}%, ${P.bdr} ${val}%)`, outline: "none", cursor: done ? "default" : "pointer" }} />
     </div>
     <div style={{ textAlign: "center", marginBottom: 16 }}>
-      <span style={{ fontSize: 36, fontWeight: 900, color: done ? (correct ? P.teal : P.red) : P.main, transition: "color .3s" }}>{val}%</span>
+      <span style={{ fontSize: 36, fontWeight: 900, color: done ? (correct ? P.teal : P.red) : P.main, transition: "color .3s" }}>{val}{r.shown ? "" : "%"}</span>
     </div>
     {done && <div style={{ textAlign: "center", marginBottom: 8 }}>
       <div style={{ display: "inline-block", background: P.sf, borderRadius: 12, padding: "8px 16px", boxShadow: `0 3px 0 ${P.bdr}` }}>
         <span style={{ fontSize: 12, color: P.dim, fontWeight: 700 }}>Reality: </span>
-        <span style={{ fontSize: 18, fontWeight: 900, color: P.gold }}>~{r.answer}%</span>
+        <span style={{ fontSize: 18, fontWeight: 900, color: P.gold }}>{r.shown ?? `~${r.answer}%`}</span>
       </div>
     </div>}
     {!done && <div style={{ textAlign: "center" }}><GBtn color={P.teal} onClick={check}>lock answer 🎚️</GBtn></div>}
@@ -642,6 +643,12 @@ function QRewrite({ r, onResult }) {
 function QClassic({ r, onResult }) {
   const [sel, setSel] = useState(null);
   const [done, setDone] = useState(false);
+  // The right answer is written first in the data, so show the four in a new order each time.
+  const [order] = useState(() => {
+    const o = r.o.map((_, i) => i);
+    for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+    return o;
+  });
   const AC = [P.red, P.blue, P.green, P.yellow];
   const AS = [P.redS, P.blueS, P.greenS, P.yellowS];
   const SH = ["●", "◆", "▲", "★"];
@@ -663,15 +670,16 @@ function QClassic({ r, onResult }) {
     </div>
     <div style={{ fontSize: 13, color: P.teal, fontWeight: 800, marginBottom: 8 }}>{r.pr}</div>
     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-      {r.o.map((opt, i) => {
+      {order.map((i, spot) => {
+        const opt = r.o[i];
         const iS = sel === i, iO = i === r.a;
-        let bg = AC[i], sh = `0 5px 0 ${AS[i]}`, op = 1;
+        let bg = AC[spot], sh = `0 5px 0 ${AS[spot]}`, op = 1;
         if (done) { if (iO) { bg = P.teal; sh = `0 5px 0 ${P.tealS}`; } else if (iS) { bg = P.red + "60"; op = .7; } else { op = .12; sh = "none"; } }
         return <button key={i} onClick={() => pick(i)} disabled={done}
           style={{ textAlign: "left", padding: "10px 12px", background: bg, borderRadius: 14, cursor: done ? "default" : "pointer", fontSize: 12, color: "#fff", fontFamily: F, fontWeight: 700, lineHeight: 1.35, opacity: op, boxShadow: sh, border: "none", transition: "all .1s" }}
           onMouseEnter={e => { if (!done) e.currentTarget.style.transform = "translateY(-3px)"; }}
           onMouseLeave={e => { if (!done) e.currentTarget.style.transform = "none"; }}>
-          <span style={{ fontSize: 14, marginRight: 6, opacity: .8 }}>{SH[i]}</span>{opt}
+          <span style={{ fontSize: 14, marginRight: 6, opacity: .8 }}>{SH[spot]}</span>{opt}
           {done && iO && <span style={{ marginLeft: 4 }}>✓</span>}
         </button>;
       })}
@@ -729,14 +737,14 @@ function Game({ filterType = "all", onHome }) {
     if (hearts <= 0 || (ri > 0 && (ri + 1) % maxR === 0)) { setDone(true); return; }
     setRi(i => i + 1); setFb(null); setShow(false);
   };
-  const again = () => { setDone(false); setHearts(5); setRi(i => i + 1); setFb(null); setShow(false); };
+  const again = () => { setDone(false); setHearts(5); setTc(0); setTa(0); setStreak(0); setBest(0); setRi(i => (Math.floor(i / maxR) + 1) * maxR); setFb(null); setShow(false); };
   const acc = ta ? Math.round(tc / ta * 100) : 0;
 
   if (done) return (
     <div style={{ minHeight: "100vh", background: `radial-gradient(ellipse at 50% 30%, #2a1055, ${P.bg} 65%)`, fontFamily: F, color: P.txt, padding: "28px 20px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", position: "relative" }}>
       <style>{CSS}</style><Stars /><Boom trigger={1} n={85} mega />
       <div style={{ animation: "megaPop .6s cubic-bezier(.34,1.56,.64,1)", textAlign: "center", maxWidth: 360, zIndex: 2 }}>
-        <Brain lvl={lvl} streak={best} mood={1} size={100} msg={hearts > 0 ? "crushed it! 🎉" : "next time! 💪"} />
+        <Brain lvl={lvl} streak={best} mood={1} size={100} msg={hearts <= 0 ? "next time! 💪" : acc >= 80 ? "crushed it! 🎉" : acc >= 50 ? "nice work!" : "worth another go"} />
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 8, margin: "12px 0" }}>
           {[{ v: xp, c: P.gold, e: "⚡" }, { v: `${acc}%`, c: P.teal, e: "🎯" }, { v: best, c: P.mag, e: "✨" }].map((s, i) =>
             <div key={i} style={{ background: P.sf, borderRadius: 16, padding: "10px 6px", textAlign: "center", boxShadow: `0 4px 0 ${P.bdr}` }}>
@@ -802,15 +810,15 @@ function Game({ filterType = "all", onHome }) {
         </span>
       </div>
 
-      {/* QUESTION CONTENT */}
+      {/* QUESTION CONTENT. The key starts each question fresh when two of the same kind come in a row. */}
       <div style={{ width: "100%", maxWidth: 440, animation: shk ? "shake .45s" : "fadeUp .25s", zIndex: 2 }}>
-        {r.type === "highlight" && <QHighlight r={r} onResult={onResult} />}
-        {r.type === "scale" && <QScale r={r} onResult={onResult} />}
-        {r.type === "chain" && <QChain r={r} onResult={onResult} />}
-        {r.type === "slider" && <QSlider r={r} onResult={onResult} />}
-        {r.type === "persuade" && <QPersuade r={r} onResult={onResult} />}
-        {r.type === "rewrite" && <QRewrite r={r} onResult={onResult} />}
-        {r.type === "classic" && <QClassic r={r} onResult={onResult} />}
+        {r.type === "highlight" && <QHighlight key={ri} r={r} onResult={onResult} />}
+        {r.type === "scale" && <QScale key={ri} r={r} onResult={onResult} />}
+        {r.type === "chain" && <QChain key={ri} r={r} onResult={onResult} />}
+        {r.type === "slider" && <QSlider key={ri} r={r} onResult={onResult} />}
+        {r.type === "persuade" && <QPersuade key={ri} r={r} onResult={onResult} />}
+        {r.type === "rewrite" && <QRewrite key={ri} r={r} onResult={onResult} />}
+        {r.type === "classic" && <QClassic key={ri} r={r} onResult={onResult} />}
 
         {/* INSIGHT REVEAL */}
         {show && <div style={{ marginTop: 10, animation: "insightReveal .4s ease-out" }}>

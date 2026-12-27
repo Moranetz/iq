@@ -92,6 +92,8 @@ struct Round: Identifiable {
     // Slider
     var detail: String = ""
     var question: String = ""
+    /// Shown in place of the percentage when the scale is not a probability.
+    var shown: String? = nil
     var answer: Int = 50
     var tolerance: Int = 5
 
@@ -158,15 +160,15 @@ let allRounds: [Round] = [
         EvidenceCard(text: "Influencer testimonials", side: "left", weight: 1),
         EvidenceCard(text: "Placebo effect explains reviews", side: "right", weight: 2),
         EvidenceCard(text: "Company profits from sales", side: "right", weight: 2),
-    ], concept: "Evidence Hierarchy", explain: "Sales = marketing success. Reviews = placebo. Only trials prove anything."),
+    ], concept: "Evidence Hierarchy", explain: "Sales show good marketing. Good reviews can come from a placebo effect. A fair trial is how you would find out."),
 
     // CHAIN
     Round(type: .chain, setup: "A city makes all transit FREE to reduce traffic", chainPrompt: "Build what happens next", steps: [
-        ChainStep(text: "Walkers & bikers switch to buses", order: 0),
+        ChainStep(text: "Walkers and cyclists switch to buses", order: 0),
         ChainStep(text: "Buses get overcrowded", order: 1),
-        ChainStep(text: "Service quality drops", order: 2),
-        ChainStep(text: "Drivers still don't switch", order: 3),
-    ], shuffledOrder: [2, 0, 3, 1], concept: "Second-Order Effects", explain: "Free doesn't just attract drivers. EVERYONE switches. Overcrowding kills quality."),
+        ChainStep(text: "Riders get fed up with slow, packed buses", order: 2),
+        ChainStep(text: "Some of them start driving instead", order: 3),
+    ], shuffledOrder: [2, 0, 3, 1], concept: "Second-Order Effects", explain: "Free fares can draw walkers as well as drivers, and the crowding can undo the gain."),
     Round(type: .chain, setup: "A town pays bounty for each dead cobra", chainPrompt: "What happens over time?", steps: [
         ChainStep(text: "People start killing cobras for money", order: 0),
         ChainStep(text: "Entrepreneurs start BREEDING cobras", order: 1),
@@ -174,16 +176,16 @@ let allRounds: [Round] = [
         ChainStep(text: "Breeders release cobras \u{2014} MORE than before", order: 3),
     ], shuffledOrder: [1, 3, 0, 2], concept: "Cobra Effect", explain: "Incentivizing the fix created MORE of the problem."),
     Round(type: .chain, setup: "School publishes student test rankings publicly", chainPrompt: "Chain of consequences", steps: [
-        ChainStep(text: "Students focus on test scores only", order: 0),
-        ChainStep(text: "Cheating increases", order: 1),
-        ChainStep(text: "Curiosity and creativity drop", order: 2),
-        ChainStep(text: "Bottom-ranked students give up entirely", order: 3),
-    ], shuffledOrder: [3, 1, 0, 2], concept: "Perverse Incentives", explain: "When rank = status, students game the metric. Real learning disappears."),
+        ChainStep(text: "Everyone studies only what is on the test", order: 0),
+        ChainStep(text: "Scores rise together, so the ranks barely move", order: 1),
+        ChainStep(text: "Some students cheat to get ahead", order: 2),
+        ChainStep(text: "The ranking now rewards the cheats", order: 3),
+    ], shuffledOrder: [3, 1, 0, 2], concept: "Perverse Incentives", explain: "A ranking only has so many top places. When studying stops moving you up, cheating looks tempting."),
 
     // SLIDER
     Round(type: .slider, setup: "Priya tested positive for a rare disease", detail: "Disease affects 1 in 10,000 people. Test is 99% accurate.", question: "What's the chance Priya actually has it?", answer: 1, tolerance: 8, concept: "Base Rate Neglect", explain: "1 in 10,000 \u{2192} ~100 false positives per 1 true positive. She's probably fine."),
     Round(type: .slider, setup: "You flipped 5 heads in a row", detail: "Fair coin. No tricks.", question: "Chance the next flip is tails?", answer: 50, tolerance: 5, concept: "Gambler's Fallacy", explain: "Each flip is 50/50. Coins don't have memory."),
-    Round(type: .slider, setup: "You see a plane crash on the news", detail: "Car deaths: 1 in 100. Plane deaths: 1 in 11,000.", question: "How dangerous is flying vs driving? (100 = equally dangerous)", answer: 1, tolerance: 10, concept: "Availability Heuristic", explain: "Dramatic events FEEL likely. Flying is 100x safer than driving."),
+    Round(type: .slider, setup: "You see a plane crash on the news", detail: "Count deaths for every mile travelled in the US.", question: "If a mile by car is 100, how dangerous is a mile by airline?", shown: "under 1", answer: 0, tolerance: 10, concept: "Availability Heuristic", explain: "Over ten years, car deaths per mile ran about 1,200 times higher than airline deaths. Crashes make the news because they are rare."),
 
     // REWRITE
     Round(type: .rewrite, setup: "Your friend says:", original: ["I have 2,000 hours", "so I can't quit now", "\u{2014} that'd be wasted"], fixFrom: 1, fixTo: "but past hours are gone either way", concept: "Sunk Cost Fallacy", explain: "Past time is gone whether you stay or leave. Only future fun counts."),
