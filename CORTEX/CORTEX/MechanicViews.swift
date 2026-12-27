@@ -165,6 +165,7 @@ struct ScaleView: View {
                             .padding(.vertical, 8)
                             .background(RoundedRectangle(cornerRadius: 12).fill(P.sf))
                             .overlay(RoundedRectangle(cornerRadius: 12).stroke(cardBorder(i, card), lineWidth: 2))
+                            .compositingGroup() // one shadow for the card, none for the words on it
                             .shadow(color: P.bdr.opacity(0.5), radius: 0, x: 0, y: 3)
 
                         sideButton(cardIndex: i, side: "right", color: P.mag, arrow: "chevron.right", isCorrect: done && placed[i] == card.side, isWrong: done && placed[i] != nil && placed[i] != card.side)
@@ -314,6 +315,7 @@ struct ChainView: View {
                                     .padding(.vertical, 10)
                                     .background(RoundedRectangle(cornerRadius: 12).fill(P.sf))
                                     .overlay(RoundedRectangle(cornerRadius: 12).stroke(P.bdr, lineWidth: 2))
+                                    .compositingGroup() // one shadow for the card, none for the words on it
                                     .shadow(color: P.bdr.opacity(0.5), radius: 0, x: 0, y: 3)
                             }
                             .buttonStyle(.plain)
@@ -344,7 +346,7 @@ struct SliderView: View {
     let round: Round
     let onResult: (Bool) -> Void
 
-    @State private var value: Double = 50
+    @State private var value: Double = 75 // no answer sits here, so waiting gives nothing away
     @State private var done = false
     @State private var correct: Bool? = nil
 
@@ -507,7 +509,7 @@ struct PersuadeView: View {
                                     .font(.system(size: 7, weight: .black))
                                     .foregroundColor(tagColors[tag] ?? P.txt)
                                 Text(tagLabels[tag] ?? tag)
-                                    .font(.system(size: 8, weight: .black))
+                                    .font(.system(size: 11, weight: .black))
                                     .foregroundColor(tagColors[tag] ?? P.txt)
                             }
                             .padding(.horizontal, 6)
@@ -526,7 +528,7 @@ struct PersuadeView: View {
                     let isWrong = done && block.order != pos
                     HStack(spacing: 6) {
                         Text("\(pos + 1)")
-                            .font(.system(size: 9, weight: .black))
+                            .font(.system(size: 11, weight: .black))
                             .foregroundColor(.white)
                             .frame(width: 20, height: 20)
                             .background(RoundedRectangle(cornerRadius: 6).fill(done ? (isRight ? P.teal : P.red) : P.main))
@@ -540,7 +542,7 @@ struct PersuadeView: View {
 
                             if done {
                                 Text(block.tag)
-                                    .font(.system(size: 8, weight: .black))
+                                    .font(.system(size: 11, weight: .black))
                                     .foregroundColor(tagColors[block.tag] ?? P.txt)
                                     .padding(.horizontal, 5)
                                     .padding(.vertical, 1)
@@ -595,6 +597,7 @@ struct PersuadeView: View {
                                     .padding(.vertical, 9)
                                     .background(RoundedRectangle(cornerRadius: 12).fill(P.sf))
                                     .overlay(RoundedRectangle(cornerRadius: 12).stroke(P.bdr, lineWidth: 2))
+                                    .compositingGroup() // one shadow for the card, none for the words on it
                                     .shadow(color: P.bdr.opacity(0.5), radius: 0, x: 0, y: 3)
                             }
                             .buttonStyle(.plain)
@@ -638,7 +641,7 @@ struct PersuadeView: View {
                                     .font(.system(size: 7, weight: .black))
                                     .foregroundColor(tagColors[block.tag] ?? P.txt)
                                 Text(tagLabels[block.tag] ?? block.tag)
-                                    .font(.system(size: 8, weight: .black))
+                                    .font(.system(size: 11, weight: .black))
                                     .foregroundColor(tagColors[block.tag] ?? P.txt)
                             }
                             .frame(minWidth: 55)
@@ -690,7 +693,7 @@ struct ClassicView: View {
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(round.name)
-                        .font(.system(size: 9, weight: .black))
+                        .font(.system(size: 11, weight: .black))
                         .foregroundColor(P.mut)
                     Text(round.q)
                         .font(.system(size: 14, weight: .bold))

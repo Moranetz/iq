@@ -489,7 +489,7 @@ function QChain({ r, onResult }) {
 
 // 🎚️ SLIDER — set probability
 function QSlider({ r, onResult }) {
-  const [val, setVal] = useState(50);
+  const [val, setVal] = useState(75); // no answer sits here
   const [done, setDone] = useState(false);
   const [correct, setCorrect] = useState(null);
 

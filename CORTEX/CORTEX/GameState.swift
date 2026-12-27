@@ -79,7 +79,7 @@ final class GameState {
         lifetimeLevel = Persistence.lifetimeLevel
         lifetimeBestStreak = Persistence.lifetimeBestStreak
         allConceptsLearned = Persistence.allConceptsLearned
-        dailyStreak = Persistence.dailyStreak
+        dailyStreak = Persistence.currentStreak
         lastPlayedDate = Persistence.lastPlayedDate
         gamesCompleted = Persistence.gamesCompleted
         dailyChallengeCompletedToday = Persistence.dailyChallengeCompletedToday
@@ -245,9 +245,12 @@ final class GameState {
     }
 
     func goHome() {
-        if screen == .game && !isDone {
+        // Leaving before answering anything is not a game played.
+        if screen == .game && !isDone && totalAttempted > 0 {
             // Save partial progress when leaving mid-game
             mergeSessionData()
+            // One shot: leaving part-way uses it up
+            if isDailyChallenge { Persistence.completeDailyChallenge() }
             saveToDisk()
         }
         screen = .home

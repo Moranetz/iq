@@ -32,6 +32,7 @@ struct GButton: View {
                                 .stroke(outline ? color : Color.clear, lineWidth: 3)
                         )
                 )
+                .compositingGroup() // one shadow for the card, none for the words on it
                 .shadow(color: (outline ? color.opacity(0.3) : color.opacity(0.5)), radius: 0, x: 0, y: pressed ? 1 : 5)
                 .offset(y: pressed ? 4 : 0)
         }
@@ -53,6 +54,7 @@ struct CardStyle: ViewModifier {
                 RoundedRectangle(cornerRadius: 12)
                     .stroke(highlighted ? color : P.bdr, lineWidth: 2)
             )
+            .compositingGroup() // one shadow for the card, none for the words on it
             .shadow(color: P.bdr.opacity(0.5), radius: 0, x: 0, y: 3)
     }
 }
@@ -111,6 +113,7 @@ struct TopBar: View {
                         .padding(.horizontal, 10)
                         .padding(.vertical, 4)
                         .background(RoundedRectangle(cornerRadius: 12).fill(P.sf))
+                        .compositingGroup() // one shadow for the card, none for the words on it
                         .shadow(color: P.bdr.opacity(0.5), radius: 0, x: 0, y: 3)
                 }
                 .buttonStyle(.plain)

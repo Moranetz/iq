@@ -200,7 +200,7 @@ struct LandingView: View {
                                                 .foregroundColor(mode.key == "all" ? P.teal : (mode.key == "daily" ? P.gold : P.txt))
                                             if isDisabled {
                                                 Text("COMPLETED")
-                                                    .font(.system(size: 8, weight: .black))
+                                                    .font(.system(size: 11, weight: .black))
                                                     .foregroundColor(P.teal)
                                                     .padding(.horizontal, 6)
                                                     .padding(.vertical, 2)
@@ -209,7 +209,7 @@ struct LandingView: View {
                                         }
                                         Text(mode.desc)
                                             .font(.system(size: 11, weight: .semibold))
-                                            .foregroundColor(P.mut)
+                                            .foregroundColor(P.dim)
                                     }
 
                                     Spacer()
@@ -238,7 +238,9 @@ struct LandingView: View {
                                             RoundedRectangle(cornerRadius: 16)
                                                 .stroke(mode.key == "all" ? P.teal.opacity(0.25) : (mode.key == "daily" ? P.gold.opacity(0.25) : P.bdr), lineWidth: 2)
                                         )
+                                        .background(RoundedRectangle(cornerRadius: 16).fill(P.sf))
                                 )
+                                .compositingGroup() // one shadow for the card, none for the words on it
                                 .shadow(color: (mode.key == "all" ? P.tealS.opacity(0.25) : (mode.key == "daily" ? P.gold.opacity(0.15) : P.bdr)), radius: 0, x: 0, y: 4)
                                 .opacity(isDisabled ? 0.5 : 1)
                             }
@@ -484,7 +486,7 @@ struct ResultsView: View {
                             FlowLayout(spacing: 3) {
                                 ForEach(game.conceptsLearned, id: \.self) { concept in
                                     Text(concept)
-                                        .font(.system(size: 9, weight: .bold))
+                                        .font(.system(size: 11, weight: .bold))
                                         .foregroundColor(P.teal)
                                         .padding(.horizontal, 6)
                                         .padding(.vertical, 2)

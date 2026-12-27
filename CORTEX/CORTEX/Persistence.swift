@@ -65,6 +65,14 @@ enum Persistence {
 
     // MARK: - Daily streak logic
 
+    /// The streak as of today: a missed day ends it, even before the next game.
+    static var currentStreak: Int {
+        guard let last = lastPlayedDate else { return 0 }
+        let cal = Calendar.current
+        let days = cal.dateComponents([.day], from: cal.startOfDay(for: last), to: cal.startOfDay(for: Date())).day ?? 0
+        return days <= 1 ? dailyStreak : 0
+    }
+
     static func updateDailyStreak() {
         let cal = Calendar.current
         let today = cal.startOfDay(for: Date())

@@ -114,9 +114,10 @@ struct OnboardingView: View {
                         Text(name)
                             .font(.system(size: 13, weight: .bold))
                             .foregroundColor(P.txt)
-                            .lineLimit(1)
+                            .lineLimit(2)
+                            .fixedSize(horizontal: false, vertical: true)
 
-                        Spacer()
+                        Spacer(minLength: 0)
                     }
                     .padding(.horizontal, 10)
                     .padding(.vertical, 8)
