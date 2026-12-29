@@ -1,5 +1,7 @@
 # CORTEX
 
+<img src="docs/cash-for-cobras.jpg" width="440" alt="An egg carton of hatching baby cobras. The lid says CASH FOR COBRAS.">
+
 A test can be right 99% of the time and wrong about almost everyone it flags.
 
 In this game Priya tests positive for a disease that one person in 10,000 has. You drag a slider to say how worried she should be, and most of the scale is wrong: the answer is about 1%, because the healthy people who get a false alarm far outnumber the sick.
