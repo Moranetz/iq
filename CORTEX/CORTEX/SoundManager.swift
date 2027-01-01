@@ -76,39 +76,4 @@ final class SoundManager {
     }
 
     func tap() { playTone(frequency: 1100, duration: 0.01, volume: 0.02) }
-
-    func go() {
-        let freqs = [523.0, 659.0, 784.0, 1047.0]
-        for (i, f) in freqs.enumerated() {
-            DispatchQueue.main.asyncAfter(deadline: .now() + Double(i) * 0.08) {
-                self.playTone(frequency: f, duration: 0.06, volume: 0.04 + Float(i) * 0.005)
-            }
-        }
-    }
-
-    func levelUp() {
-        let freqs = [523.0, 659.0, 784.0, 988.0, 1175.0]
-        for (i, f) in freqs.enumerated() {
-            DispatchQueue.main.asyncAfter(deadline: .now() + Double(i) * 0.065) {
-                self.playTone(frequency: f, duration: 0.08, volume: 0.055)
-            }
-        }
-    }
-
-    func slide() { playTone(frequency: 800, duration: 0.03, volume: 0.03) }
-    func chain() {
-        playTone(frequency: 660, duration: 0.05, volume: 0.04)
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) {
-            self.playTone(frequency: 880, duration: 0.05, volume: 0.04)
-        }
-    }
-    func reveal() {
-        playTone(frequency: 440, duration: 0.06, volume: 0.04)
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-            self.playTone(frequency: 554, duration: 0.07, volume: 0.05)
-        }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
-            self.playTone(frequency: 660, duration: 0.08, volume: 0.05)
-        }
-    }
 }

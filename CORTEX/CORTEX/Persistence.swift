@@ -6,13 +6,11 @@ enum Persistence {
     // Keys
     private enum Key {
         static let lifetimeXP = "cortex_lifetimeXP"
-        static let lifetimeLevel = "cortex_lifetimeLevel"
         static let lifetimeBestStreak = "cortex_lifetimeBestStreak"
         static let allConceptsLearned = "cortex_allConceptsLearned"
         static let dailyStreak = "cortex_dailyStreak"
         static let lastPlayedDate = "cortex_lastPlayedDate"
         static let gamesCompleted = "cortex_gamesCompleted"
-        static let hasSeenOnboarding = "cortex_hasSeenOnboarding"
         static let lastDailyChallengeDate = "cortex_lastDailyChallengeDate"
     }
 
@@ -21,11 +19,6 @@ enum Persistence {
     static var lifetimeXP: Int {
         get { defaults.integer(forKey: Key.lifetimeXP) }
         set { defaults.set(newValue, forKey: Key.lifetimeXP) }
-    }
-
-    static var lifetimeLevel: Int {
-        get { max(1, defaults.integer(forKey: Key.lifetimeLevel)) }
-        set { defaults.set(newValue, forKey: Key.lifetimeLevel) }
     }
 
     static var lifetimeBestStreak: Int {
@@ -51,11 +44,6 @@ enum Persistence {
     static var gamesCompleted: Int {
         get { defaults.integer(forKey: Key.gamesCompleted) }
         set { defaults.set(newValue, forKey: Key.gamesCompleted) }
-    }
-
-    static var hasSeenOnboarding: Bool {
-        get { defaults.bool(forKey: Key.hasSeenOnboarding) }
-        set { defaults.set(newValue, forKey: Key.hasSeenOnboarding) }
     }
 
     static var lastDailyChallengeDate: Date? {

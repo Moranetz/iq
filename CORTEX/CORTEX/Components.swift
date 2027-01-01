@@ -1,182 +1,200 @@
 import SwiftUI
 
-struct GButton: View {
-    let text: String
-    var color: Color = P.main
-    var big: Bool = false
-    var outline: Bool = false
+/// One egg in the carton. When you get something wrong it hatches.
+struct Egg: View {
+    let hatched: Bool
+    @State private var up = false
+    @Environment(\.accessibilityReduceMotion) private var still
+
+    var body: some View {
+        ZStack {
+            if hatched {
+                Image("ShellBack").resizable()
+                Image("Cobra").resizable()
+                    .scaleEffect(y: up || still ? 1 : 0.15, anchor: UnitPoint(x: 0.5, y: 0.9))
+                Image("ShellFront").resizable()
+            } else {
+                Image("Egg").resizable()
+            }
+        }
+        .aspectRatio(100 / 130, contentMode: .fit)
+        .rotationEffect(.degrees(hatched && !up && !still ? -8 : 0))
+        .onAppear { if hatched { rise() } }
+        .onChange(of: hatched) { _, now in if now { rise() } else { up = false } }
+    }
+
+    private func rise() {
+        withAnimation(.spring(response: 0.5, dampingFraction: 0.5)) { up = true }
+    }
+}
+
+/// The lid carries the question. The tray carries your eggs.
+struct Carton<Lid: View>: View {
+    let cobras: Int
+    let total: Int
+    var big = false
+    @ViewBuilder var lid: Lid
+
+    var body: some View {
+        VStack(spacing: -26) {
+            VStack(spacing: 8) { lid }
+                .multilineTextAlignment(.center)
+                .foregroundStyle(P.ink)
+                .frame(maxWidth: .infinity, minHeight: big ? 150 : 70)
+                .padding(.horizontal, 16).padding(.top, 18).padding(.bottom, 26)
+                .background {
+                    RoundedRectangle(cornerRadius: 6)
+                        .fill(LinearGradient(stops: [.init(color: P.edge, location: 0), .init(color: P.lid, location: 0.08), .init(color: Color(hex: 0xF4CB4A), location: 1)], startPoint: .top, endPoint: .bottom))
+                }
+                .padding(12)
+                .background(P.yellow, in: UnevenRoundedRectangle(topLeadingRadius: 16, bottomLeadingRadius: 4, bottomTrailingRadius: 4, topTrailingRadius: 16))
+                .padding(.horizontal, 10)
+            HStack(spacing: 0) {
+                ForEach(0..<total, id: \.self) { i in
+                    Egg(hatched: i < cobras).frame(maxWidth: 84).frame(maxWidth: .infinity)
+                }
+            }
+            .padding(.horizontal, 12).padding(.bottom, 18)
+            .background(alignment: .bottom) {
+                VStack(spacing: 0) { P.yellow; P.edge.frame(height: 20) }
+                    .clipShape(UnevenRoundedRectangle(topLeadingRadius: 4, bottomLeadingRadius: 18, bottomTrailingRadius: 18, topTrailingRadius: 4))
+                    .padding(.top, 26)
+            }
+            .accessibilityElement()
+            .accessibilityLabel("\(total - cobras) eggs, \(cobras) \(cobras == 1 ? "cobra" : "cobras")")
+        }
+    }
+}
+
+struct MainButton: View {
+    let title: String
+    var enabled = true
     let action: () -> Void
 
-    @State private var pressed = false
+    init(_ title: String, enabled: Bool = true, action: @escaping () -> Void) {
+        self.title = title; self.enabled = enabled; self.action = action
+    }
 
     var body: some View {
-        Button(action: {
-            SoundManager.shared.tap()
-            HapticsManager.shared.light()
-            pressed = true
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { pressed = false }
-            action()
-        }) {
-            Text(text)
-                .font(.system(size: big ? 17 : 14, weight: .black))
-                .foregroundColor(outline ? color : P.bg)
-                .textCase(.uppercase)
-                .tracking(0.5)
-                .padding(.horizontal, big ? 36 : 24)
-                .padding(.vertical, big ? 16 : 12)
-                .background(
-                    RoundedRectangle(cornerRadius: 16)
-                        .fill(outline ? Color.clear : color.opacity(pressed ? 0.82 : 1))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 16)
-                                .stroke(outline ? color : Color.clear, lineWidth: 3)
-                        )
-                )
-                .compositingGroup() // one shadow for the card, none for the words on it
-                .shadow(color: (outline ? color.opacity(0.3) : color.opacity(0.5)), radius: 0, x: 0, y: pressed ? 1 : 5)
-                .offset(y: pressed ? 4 : 0)
+        Button { HapticsManager.shared.light(); action() } label: {
+            Text(title).font(.slab(22)).offset(y: 2).foregroundStyle(.white)
+                .frame(maxWidth: .infinity, minHeight: 60)
+                .background(P.ink, in: RoundedRectangle(cornerRadius: 16))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(Press())
+        .disabled(!enabled)
+        .opacity(enabled ? 1 : 0.5)
     }
 }
 
-struct CardStyle: ViewModifier {
-    var highlighted: Bool = false
-    var color: Color = P.bdr
-
-    func body(content: Content) -> some View {
-        content
-            .background(
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(P.sf)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 12)
-                    .stroke(highlighted ? color : P.bdr, lineWidth: 2)
-            )
-            .compositingGroup() // one shadow for the card, none for the words on it
-            .shadow(color: P.bdr.opacity(0.5), radius: 0, x: 0, y: 3)
+struct Press: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.offset(y: configuration.isPressed ? 3 : 0).animation(.easeOut(duration: 0.1), value: configuration.isPressed)
     }
 }
 
-struct InsightCard: View {
-    let round: Round
-    let correct: Bool
-    let onContinue: () -> Void
-
-    var body: some View {
-        VStack(spacing: 8) {
-            HStack(spacing: 6) {
-                Image(systemName: "brain")
-                    .font(.system(size: 14))
-                    .foregroundColor(correct ? P.teal : P.mag)
-                Text(round.concept)
-                    .font(.system(size: 14, weight: .black))
-                    .foregroundColor(correct ? P.teal : P.mag)
-            }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 5)
-            .background(
-                Capsule()
-                    .fill((correct ? P.teal : P.mag).opacity(0.08))
-                    .overlay(Capsule().stroke((correct ? P.teal : P.mag).opacity(0.2), lineWidth: 2))
-            )
-
-            Text(round.explain.isEmpty ? round.lesson : round.explain)
-                .font(.system(size: 13, weight: .bold))
-                .foregroundColor(P.dim)
-                .multilineTextAlignment(.center)
-                .lineSpacing(3)
-
-            GButton(text: "continue", color: P.teal, action: onContinue)
+enum Mark { case plain, on, right, wrong, faded
+    var fill: Color {
+        switch self {
+        case .plain: P.cream
+        case .on: P.yellow
+        case .right: P.green
+        case .wrong: P.red
+        case .faded: P.faded
         }
-        .padding(14)
-        .background(
-            RoundedRectangle(cornerRadius: 18)
-                .fill(P.sf)
-                .shadow(color: P.bdr.opacity(0.5), radius: 0, x: 0, y: 4)
-        )
-        .transition(.scale.combined(with: .opacity))
+    }
+    var ink: Color { self == .right || self == .wrong ? .white : P.ink }
+    /// Said aloud, so nobody needs the color.
+    var spoken: String {
+        switch self {
+        case .right: "Right answer"
+        case .wrong: "Your answer, wrong"
+        default: ""
+        }
     }
 }
 
-struct TopBar: View {
-    let game: GameState
+extension View {
+    func card(_ mark: Mark = .plain) -> some View {
+        foregroundStyle(mark.ink)
+            .background {
+                RoundedRectangle(cornerRadius: 16).fill(P.under).offset(y: 4)
+                RoundedRectangle(cornerRadius: 16).fill(mark.fill)
+            }
+    }
+}
+
+/// A full-width answer you can tap.
+struct Choice: View {
+    let text: String
+    var mark: Mark = .plain
+    var number: Int? = nil
+    var note: String? = nil
+    var struck = false
+    let action: () -> Void
 
     var body: some View {
-        VStack(spacing: 4) {
-            HStack {
-                Button(action: { game.goHome() }) {
-                    Image(systemName: "xmark")
-                        .font(.system(size: 12, weight: .black))
-                        .foregroundColor(P.mut)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 4)
-                        .background(RoundedRectangle(cornerRadius: 12).fill(P.sf))
-                        .compositingGroup() // one shadow for the card, none for the words on it
-                        .shadow(color: P.bdr.opacity(0.5), radius: 0, x: 0, y: 3)
+        Button { SoundManager.shared.tap(); HapticsManager.shared.light(); action() } label: {
+            HStack(spacing: 12) {
+                if let number {
+                    Text("\(number)").font(.slab(19)).offset(y: 2)
+                        .foregroundStyle(mark == .right || mark == .wrong ? P.ink : .white)
+                        .frame(width: 34, height: 34)
+                        .background(mark == .right || mark == .wrong ? .white : P.red, in: RoundedRectangle(cornerRadius: 10))
                 }
-                .buttonStyle(.plain)
-
-                GeometryReader { geo in
-                    ZStack(alignment: .leading) {
-                        RoundedRectangle(cornerRadius: 10)
-                            .fill(P.sf)
-                            .shadow(color: Color.black.opacity(0.3), radius: 2, x: 0, y: 2)
-                        RoundedRectangle(cornerRadius: 8)
-                            .fill(LinearGradient(colors: [P.teal, P.mag], startPoint: .leading, endPoint: .trailing))
-                            .frame(width: geo.size.width * CGFloat(game.roundIndex % game.maxRounds) / CGFloat(game.maxRounds))
-                    }
-                }
-                .frame(height: 16)
-
-                HStack(spacing: 1.5) {
-                    ForEach(0..<5, id: \.self) { i in
-                        Image(systemName: "heart.fill")
-                            .font(.system(size: 12))
-                            .foregroundColor(P.main)
-                            .opacity(i < game.hearts ? 1 : 0.15)
-                    }
-                }
+                Text(text).strikethrough(struck).multilineTextAlignment(.leading)
+                Spacer(minLength: 0)
+                if let note { Text(note).fontWeight(.heavy).fixedSize() }
             }
+            .font(.headline)
+            .padding(.horizontal, 18).padding(.vertical, 12)
+            .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
+            .card(mark)
+        }
+        .buttonStyle(Press())
+        .accessibilityValue(mark.spoken)
+        .accessibilityAddTraits(mark == .on ? .isSelected : [])
+    }
+}
 
-            HStack {
-                HStack(spacing: 4) {
-                    BrainView(lvl: game.level, streak: game.streak, mood: game.mood, size: 32, message: game.brainMessage)
-                        .frame(width: 32, height: 32)
-                    Text("L\(game.level)")
-                        .font(.system(size: 11, weight: .black))
-                        .foregroundColor(P.main)
-                    if game.streak >= 3 {
-                        HStack(spacing: 1) {
-                            Image(systemName: "sparkles")
-                                .font(.system(size: 9, weight: .black))
-                                .foregroundColor(game.comboColors[game.comboIndex])
-                            Text("x\(min(game.streak, 7))")
-                                .font(.system(size: 11, weight: .black))
-                                .foregroundColor(game.comboColors[game.comboIndex])
-                        }
-                    }
-                }
+struct Ask: View {
+    let text: String
+    init(_ text: String) { self.text = text }
+    var body: some View {
+        Text(text).font(.slab(21)).multilineTextAlignment(.center).frame(maxWidth: .infinity)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+}
 
-                Spacer()
+/// Centers pieces on lines and starts a new line when one is full.
+struct Wrap: Layout {
+    var gap: CGFloat = 10
 
-                HStack(spacing: 2) {
-                    Image(systemName: "bolt.fill")
-                        .font(.system(size: 10, weight: .black))
-                        .foregroundColor(P.gold)
-                    Text("\(game.xp)")
-                        .font(.system(size: 12, weight: .black))
-                        .foregroundColor(P.gold)
-                }
-                .padding(.horizontal, 10)
-                .padding(.vertical, 2)
-                .background(
-                    RoundedRectangle(cornerRadius: 10)
-                        .fill(P.gold.opacity(0.08))
-                        .shadow(color: P.gold.opacity(0.2), radius: 0, x: 0, y: 2)
-                )
+    private func lines(_ width: CGFloat, _ views: Subviews) -> [[(Int, CGSize)]] {
+        var out: [[(Int, CGSize)]] = [[]], used: CGFloat = 0
+        for i in views.indices {
+            let size = views[i].sizeThatFits(.init(width: width, height: nil))
+            if used > 0, used + gap + size.width > width { out.append([]); used = 0 }
+            used += (used > 0 ? gap : 0) + size.width
+            out[out.count - 1].append((i, size))
+        }
+        return out
+    }
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? 320, rows = lines(width, subviews)
+        let height = rows.reduce(0) { $0 + ($1.map(\.1.height).max() ?? 0) } + gap * CGFloat(rows.count - 1)
+        return CGSize(width: width, height: height)
+    }
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var y = bounds.minY
+        for row in lines(bounds.width, subviews) {
+            var x = bounds.midX - (row.reduce(0) { $0 + $1.1.width } + gap * CGFloat(row.count - 1)) / 2
+            let high = row.map(\.1.height).max() ?? 0
+            for (i, size) in row {
+                subviews[i].place(at: CGPoint(x: x, y: y), proposal: .init(size))
+                x += size.width + gap
             }
+            y += high + gap
         }
     }
 }

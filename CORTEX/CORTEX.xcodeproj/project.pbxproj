@@ -14,14 +14,11 @@
 		AA000004 /* SoundManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000004 /* SoundManager.swift */; };
 		AA000005 /* HapticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000005 /* HapticsManager.swift */; };
 		AA000006 /* RoundData.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000006 /* RoundData.swift */; };
-		AA000007 /* BrainRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000007 /* BrainRenderer.swift */; };
-		AA000008 /* ConfettiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000008 /* ConfettiView.swift */; };
 		AA000009 /* GameState.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000009 /* GameState.swift */; };
 		AA000010 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000010 /* Components.swift */; };
 		AA000011 /* MechanicViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000011 /* MechanicViews.swift */; };
 		AA000012 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AB000012 /* Assets.xcassets */; };
 		AA000013 /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000013 /* Persistence.swift */; };
-		AA000014 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000014 /* OnboardingView.swift */; };
 		AA000015 /* ReviewManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000015 /* ReviewManager.swift */; };
 /* End PBXBuildFile section */
 
@@ -33,14 +30,11 @@
 		AB000004 /* SoundManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundManager.swift; sourceTree = "<group>"; };
 		AB000005 /* HapticsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticsManager.swift; sourceTree = "<group>"; };
 		AB000006 /* RoundData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundData.swift; sourceTree = "<group>"; };
-		AB000007 /* BrainRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrainRenderer.swift; sourceTree = "<group>"; };
-		AB000008 /* ConfettiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfettiView.swift; sourceTree = "<group>"; };
 		AB000009 /* GameState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameState.swift; sourceTree = "<group>"; };
 		AB000010 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
 		AB000011 /* MechanicViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MechanicViews.swift; sourceTree = "<group>"; };
 		AB000012 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AB000013 /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
-		AB000014 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		AB000015 /* ReviewManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewManager.swift; sourceTree = "<group>"; };
 		AC000001 /* CORTEX.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CORTEX.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -74,13 +68,10 @@
 				AB000004 /* SoundManager.swift */,
 				AB000005 /* HapticsManager.swift */,
 				AB000006 /* RoundData.swift */,
-				AB000007 /* BrainRenderer.swift */,
-				AB000008 /* ConfettiView.swift */,
 				AB000009 /* GameState.swift */,
 				AB000010 /* Components.swift */,
 				AB000011 /* MechanicViews.swift */,
 				AB000013 /* Persistence.swift */,
-				AB000014 /* OnboardingView.swift */,
 				AB000015 /* ReviewManager.swift */,
 				AB000012 /* Assets.xcassets */,
 			);
@@ -171,13 +162,10 @@
 				AA000004 /* SoundManager.swift in Sources */,
 				AA000005 /* HapticsManager.swift in Sources */,
 				AA000006 /* RoundData.swift in Sources */,
-				AA000007 /* BrainRenderer.swift in Sources */,
-				AA000008 /* ConfettiView.swift in Sources */,
 				AA000009 /* GameState.swift in Sources */,
 				AA000010 /* Components.swift in Sources */,
 				AA000011 /* MechanicViews.swift in Sources */,
 				AA000013 /* Persistence.swift in Sources */,
-				AA000014 /* OnboardingView.swift in Sources */,
 				AA000015 /* ReviewManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

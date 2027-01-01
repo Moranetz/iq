@@ -1,35 +1,7 @@
 import SwiftUI
 
 enum RoundType: String, CaseIterable {
-    case highlight, scale, chain, slider, rewrite, persuade, classic
-
-    var label: String {
-        switch self {
-        case .highlight: return "find the flaw"
-        case .scale: return "weigh evidence"
-        case .chain: return "build the chain"
-        case .slider: return "calibrate"
-        case .rewrite: return "fix it"
-        case .persuade: return "build your case"
-        case .classic: return "spot it"
-        }
-    }
-
-    var icon: String {
-        switch self {
-        case .highlight: return "magnifyingglass"
-        case .scale: return "scalemass.fill"
-        case .chain: return "link"
-        case .slider: return "slider.horizontal.3"
-        case .rewrite: return "pencil"
-        case .persuade: return "mic.fill"
-        case .classic: return "target"
-        }
-    }
-
-    var sfSymbol: String {
-        icon
-    }
+    case highlight, classic, chain, slider, scale, rewrite, persuade
 
     var menuName: String {
         switch self {
@@ -45,25 +17,13 @@ enum RoundType: String, CaseIterable {
 
     var menuDesc: String {
         switch self {
-        case .highlight: return "Tap the broken logic"
-        case .scale: return "Sort what matters"
-        case .chain: return "Predict consequences"
-        case .slider: return "Test your intuition"
-        case .rewrite: return "Repair broken arguments"
-        case .persuade: return "Master persuasion order"
-        case .classic: return "Quick fire multi-choice"
-        }
-    }
-
-    var color: Color {
-        switch self {
-        case .highlight: return P.mag
-        case .scale: return P.blue
-        case .chain: return P.lime
-        case .slider: return Color(hex: "2dd4bf")
-        case .rewrite: return Color(hex: "ff9e00")
-        case .persuade: return P.gold
-        case .classic: return P.red
+        case .highlight: return "Tap what breaks the argument"
+        case .scale: return "Sort it onto a scale"
+        case .chain: return "Say what happens next"
+        case .slider: return "Guess the odds"
+        case .rewrite: return "Repair a bad argument"
+        case .persuade: return "Put an argument in order"
+        case .classic: return "Pick the mistake"
         }
     }
 }
@@ -79,15 +39,12 @@ struct Round: Identifiable {
 
     // Scale
     var leftLabel: String = ""
-    var leftIcon: String = ""
     var rightLabel: String = ""
-    var rightIcon: String = ""
     var cards: [EvidenceCard] = []
 
     // Chain
     var chainPrompt: String = ""
     var steps: [ChainStep] = []
-    var shuffledOrder: [Int] = []
 
     // Slider
     var detail: String = ""
@@ -106,7 +63,6 @@ struct Round: Identifiable {
     var blocks: [PersuadeBlock] = []
 
     // Classic
-    var emoji: String = ""
     var name: String = ""
     var q: String = ""
     var prompt: String = ""
@@ -147,14 +103,14 @@ let allRounds: [Round] = [
     Round(type: .highlight, setup: "Grandpa says:", text: ["We walked to school in snow!", "Kids today", "are soft"], flawIdx: [2], concept: "Cherry Picking", explain: "Selecting one memory to judge an entire generation."),
 
     // SCALE
-    Round(type: .scale, setup: "Restaurant packed every night. Is the food actually good?", leftLabel: "Good food", leftIcon: "hand.thumbsup.fill", rightLabel: "Just popular", rightIcon: "chart.bar.fill", cards: [
+    Round(type: .scale, setup: "Restaurant packed every night. Is the food actually good?", leftLabel: "Good food", rightLabel: "Just popular", cards: [
         EvidenceCard(text: "Long wait times", side: "left", weight: 1),
         EvidenceCard(text: "Near the train station", side: "right", weight: 2),
         EvidenceCard(text: "Great reviews from food critics", side: "left", weight: 3),
         EvidenceCard(text: "Only restaurant on the block", side: "right", weight: 2),
         EvidenceCard(text: "Cheap prices", side: "right", weight: 1),
     ], concept: "Popularity \u{2260} Quality", explain: "Crowds prove demand, not quality. Location, price, and hype matter too."),
-    Round(type: .scale, setup: "New brain supplement \u{2014} 1M sold! Does it work?", leftLabel: "Probably works", leftIcon: "pill.fill", rightLabel: "No real proof", rightIcon: "magnifyingglass", cards: [
+    Round(type: .scale, setup: "New brain supplement \u{2014} 1M sold! Does it work?", leftLabel: "Probably works", rightLabel: "No real proof", cards: [
         EvidenceCard(text: "No clinical trial done", side: "right", weight: 3),
         EvidenceCard(text: "Millions of sales", side: "left", weight: 1),
         EvidenceCard(text: "Influencer testimonials", side: "left", weight: 1),
@@ -163,24 +119,24 @@ let allRounds: [Round] = [
     ], concept: "Evidence Hierarchy", explain: "Sales show good marketing. Good reviews can come from a placebo effect. A fair trial is how you would find out."),
 
     // CHAIN
-    Round(type: .chain, setup: "A city makes all transit FREE to reduce traffic", chainPrompt: "Build what happens next", steps: [
+    Round(type: .chain, setup: "A city makes all transit FREE to reduce traffic", chainPrompt: "What happens next, in order?", steps: [
         ChainStep(text: "Walkers and cyclists switch to buses", order: 0),
         ChainStep(text: "Buses get overcrowded", order: 1),
         ChainStep(text: "Riders get fed up with slow, packed buses", order: 2),
         ChainStep(text: "Some of them start driving instead", order: 3),
-    ], shuffledOrder: [2, 0, 3, 1], concept: "Second-Order Effects", explain: "Free fares can draw walkers as well as drivers, and the crowding can undo the gain."),
-    Round(type: .chain, setup: "A town pays bounty for each dead cobra", chainPrompt: "What happens over time?", steps: [
+    ], concept: "Second-Order Effects", explain: "Free fares can draw walkers as well as drivers, and the crowding can undo the gain."),
+    Round(type: .chain, setup: "A town pays bounty for each dead cobra", chainPrompt: "What happens over time, in order?", steps: [
         ChainStep(text: "People start killing cobras for money", order: 0),
         ChainStep(text: "Entrepreneurs start BREEDING cobras", order: 1),
         ChainStep(text: "Government cancels the program", order: 2),
         ChainStep(text: "Breeders release cobras \u{2014} MORE than before", order: 3),
-    ], shuffledOrder: [1, 3, 0, 2], concept: "Cobra Effect", explain: "Incentivizing the fix created MORE of the problem."),
-    Round(type: .chain, setup: "School publishes student test rankings publicly", chainPrompt: "Chain of consequences", steps: [
+    ], concept: "Cobra Effect", explain: "Incentivizing the fix created MORE of the problem."),
+    Round(type: .chain, setup: "School publishes student test rankings publicly", chainPrompt: "What happens, in order?", steps: [
         ChainStep(text: "Everyone studies only what is on the test", order: 0),
         ChainStep(text: "Scores rise together, so the ranks barely move", order: 1),
         ChainStep(text: "Some students cheat to get ahead", order: 2),
         ChainStep(text: "The ranking now rewards the cheats", order: 3),
-    ], shuffledOrder: [3, 1, 0, 2], concept: "Perverse Incentives", explain: "A ranking only has so many top places. When studying stops moving you up, cheating looks tempting."),
+    ], concept: "Perverse Incentives", explain: "A ranking only has so many top places. When studying stops moving you up, cheating looks tempting."),
 
     // SLIDER
     Round(type: .slider, setup: "Priya tested positive for a rare disease", detail: "Disease affects 1 in 10,000 people. Test is 99% accurate.", question: "What's the chance Priya actually has it?", answer: 1, tolerance: 8, concept: "Base Rate Neglect", explain: "1 in 10,000 \u{2192} ~100 false positives per 1 true positive. She's probably fine."),
@@ -227,8 +183,8 @@ let allRounds: [Round] = [
     ], concept: "Audience-First Persuasion", explain: "Start with THEIR frustration, not your enthusiasm. Make it about what THEY want, then offer the bridge."),
 
     // CLASSIC
-    Round(type: .classic, emoji: "person.fill", name: "Marcus", q: "Barber made $40K on crypto. Putting in $5K", prompt: "The trap:", options: ["Only hears winners, not losers", "Crypto always ends in a loss for everyone", "Barbers can't invest", "He should invest more"], correctAnswer: 0, concept: "Survivorship Bias", lesson: "Losers don't brag. You only see survivors."),
-    Round(type: .classic, emoji: "building.columns.fill", name: "Principal", q: "Phone-free schools = better grades. Banning phones!", prompt: "Missing:", options: ["Those schools differ in many ways", "Phones = bad grades always", "Schools shouldn't have rules", "Studies prove the link"], correctAnswer: 0, concept: "Confounding Variables", lesson: "Phone-free schools may just be richer schools."),
-    Round(type: .classic, emoji: "tag.fill", name: "Shopping", q: "Jacket was $200, now $80! Amazing deal!", prompt: "The trick:", options: ["$200 anchored you \u{2014} $80 may still be overpriced", "$120 off is always good", "A higher original price means a better quality jacket", "Sales are always genuine"], correctAnswer: 0, concept: "Anchoring Bias", lesson: "The first number tricks you into thinking $80 is cheap."),
-    Round(type: .classic, emoji: "person.3.fill", name: "Group Project", q: "Everyone agrees with the loudest person. No one objects.", prompt: "What's happening:", options: ["Groupthink \u{2014} conformity kills debate", "Loud people usually know best", "Agreeing = good teamwork", "Silence = agreement"], correctAnswer: 0, concept: "Bandwagon Effect", lesson: "Groups often follow the loudest, not the smartest."),
+    Round(type: .classic, name: "Marcus", q: "Barber made $40K on crypto. Putting in $5K", prompt: "What's the trap?", options: ["Only hears winners, not losers", "Crypto always ends in a loss for everyone", "Barbers can't invest", "He should invest more"], correctAnswer: 0, concept: "Survivorship Bias", lesson: "Losers don't brag. You only see survivors."),
+    Round(type: .classic, name: "Principal", q: "Phone-free schools = better grades. Banning phones!", prompt: "What's missing?", options: ["Those schools differ in many ways", "Phones = bad grades always", "Schools shouldn't have rules", "Studies prove the link"], correctAnswer: 0, concept: "Confounding Variables", lesson: "Phone-free schools may just be richer schools."),
+    Round(type: .classic, name: "Shopping", q: "Jacket was $200, now $80! Amazing deal!", prompt: "What's the trick?", options: ["$200 anchored you \u{2014} $80 may still be overpriced", "$120 off is always good", "A higher original price means a better quality jacket", "Sales are always genuine"], correctAnswer: 0, concept: "Anchoring Bias", lesson: "The first number tricks you into thinking $80 is cheap."),
+    Round(type: .classic, name: "Group Project", q: "Everyone agrees with the loudest person. No one objects.", prompt: "What's going on here?", options: ["Groupthink \u{2014} conformity kills debate", "Loud people usually know best", "Agreeing = good teamwork", "Silence = agreement"], correctAnswer: 0, concept: "Bandwagon Effect", lesson: "Groups often follow the loudest, not the smartest."),
 ]
